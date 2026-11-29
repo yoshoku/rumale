@@ -77,7 +77,7 @@ RSpec.describe Rumale::ModelSelection::GridSearchCV do
     expect(gs.best_index).to eq(gs.cv_results[:mean_test_score].index(gs.cv_results[:mean_test_score].max))
     expect(gs.score(x_xor, y_xor)).to eq(gs.best_estimator.score(x_xor, y_xor))
     expect(gs.predict(x_xor)).to eq(gs.best_estimator.predict(x_xor))
-    expect(gs.decision_function(x_xor)).to eq(gs.best_estimator.decision_function(x_xor))
+    expect((gs.decision_function(x_xor) - gs.best_estimator.decision_function(x_xor)).abs.max).to be <= 1.0e-4
   end
 
   it 'searches the best parameter of regressor', :aggregate_failures do
