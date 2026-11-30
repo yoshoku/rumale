@@ -39,6 +39,7 @@ jobs:
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
+          OPENCODE_CONFIG_CONTENT: '{"permission":{"external_directory":{"*":"deny"}}}'
         with:
           model: ${{ vars.OPENCODE_MODEL || 'opencode-go/glm-5.3-flash' }}
           use_github_token: true
@@ -48,6 +49,9 @@ jobs:
             - Check for code quality issues
             - Look for potential bugs
             - Suggest improvements
+
+            Do not build the extension, install gems, or run tests.
+            Review by reading the diff and the source code only.
 
             Do not run or attempt to run any linters or formatters (e.g. RuboCop, clang-format).
             Linting and formatting are checked by separate workflows, so style issues are out of scope for this review.
