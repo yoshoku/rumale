@@ -5,6 +5,6 @@ module Rumale
   # Module for data embedding algorithms.
   module Manifold
     # @!visibility private
-    VERSION = '2.2.0'
+    VERSION = '2.3.0'
   end
 end

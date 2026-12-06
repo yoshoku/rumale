@@ -1,3 +1,14 @@
+# [[2.3.0](https://github.com/yoshoku/rumale/compare/v2.2.0...v2.3.0)]
+## all
+
+- Relax numo-narray-alt upper bound to < 0.13.0.
+- Refactor some codes with Rubocop.
+
+## rumale-evaluation_measure
+
+- Fix micro-averaged precision to count all predicted labels, including those not present in the true labels,
+  and fix micro-averaged F-score to return 0.0 when both precision and recall are zero: [#66](https://github.com/yoshoku/rumale/pull/66)
+
 # [[2.2.0](https://github.com/yoshoku/rumale/compare/v2.1.0...v2.2.0)]
 ## all
 

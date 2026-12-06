@@ -35,5 +35,5 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency 'mmh3', '~> 1.0'
   spec.add_dependency 'numo-narray-alt', '>= 0.9.10', '< 0.13.0'
-  spec.add_dependency 'rumale-core', '~> 2.2.0'
+  spec.add_dependency 'rumale-core', '~> 2.3.0'
 end

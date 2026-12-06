@@ -5,6 +5,6 @@ module Rumale
   # Module for matrix decomposition algorithms.
   module Decomposition
     # @!visibility private
-    VERSION = '2.2.0'
+    VERSION = '2.3.0'
   end
 end

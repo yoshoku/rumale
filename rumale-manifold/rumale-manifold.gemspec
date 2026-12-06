@@ -34,6 +34,6 @@ Gem::Specification.new do |spec|
   spec.require_paths = ['lib']
 
   spec.add_dependency 'numo-narray-alt', '>= 0.9.10', '< 0.13.0'
-  spec.add_dependency 'rumale-core', '~> 2.2.0'
-  spec.add_dependency 'rumale-decomposition', '~> 2.2.0'
+  spec.add_dependency 'rumale-core', '~> 2.3.0'
+  spec.add_dependency 'rumale-decomposition', '~> 2.3.0'
 end
