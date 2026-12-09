@@ -23,9 +23,9 @@ module Rumale
       # @param y_pred [Numo::DFloat] (shape: [n_samples, n_outputs]) Estimated taget values.
       # @return [Float] Coefficient of determination
       def score(y_true, y_pred)
-        n_samples, n_outputs = y_true.shape
+        n_outputs = y_true.shape[1]
         numerator = ((y_true - y_pred)**2).sum(axis: 0)
-        yt_mean = y_true.sum(axis: 0) / n_samples
+        yt_mean = y_true.mean(axis: 0)
         denominator = ((y_true - yt_mean)**2).sum(axis: 0)
         if n_outputs.nil?
           denominator.zero? ? 0.0 : 1.0 - numerator / denominator
