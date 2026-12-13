@@ -24,16 +24,20 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           persist-credentials: false
-      - name: Resolve latest opencode version
+      - name: Resolve latest opencode v1 version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: echo "VERSION=$(gh release view --repo anomalyco/opencode --json tagName -q .tagName)" >> "$GITHUB_ENV"
+        run: |
+          VERSION=$(gh release list --repo anomalyco/opencode --limit 100 \
+            --exclude-drafts --exclude-pre-releases --json tagName \
+            -q '[.[].tagName | select(startswith("v1."))][0]')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Run OpenCode
         uses: anomalyco/opencode/github@latest
         env:
