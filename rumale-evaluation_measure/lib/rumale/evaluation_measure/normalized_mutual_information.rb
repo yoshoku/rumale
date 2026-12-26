@@ -25,6 +25,9 @@ module Rumale
       # @param y_pred [Numo::Int32] (shape: [n_samples]) Predicted cluster labels.
       # @return [Float] Normalized mutual information
       def score(y_true, y_pred)
+        # both labelings have no split, that is a perfect match.
+        return 1.0 if y_true.to_a.uniq.size <= 1 && y_pred.to_a.uniq.size <= 1
+
         # calculate entropies.
         class_entropy = entropy(y_true)
         return 0.0 if class_entropy.zero?
