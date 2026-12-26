@@ -25,4 +25,11 @@ RSpec.describe Rumale::EvaluationMeasure::NormalizedMutualInformation do
     evaluator = described_class.new
     expect(evaluator.score(Numo::Int32[0, 0, 1, 1], Numo::Int32[0, 0, 0, 0])).to eq(0.0)
   end
+
+  it 'raises ArgumentError when the numbers of labels differ', :aggregate_failures do
+    evaluator = described_class.new
+    expect { evaluator.score(Numo::Int32[], Numo::Int32[1, 1, 1]) }.to raise_error(ArgumentError)
+    expect { evaluator.score(Numo::Int32[1, 1, 1], Numo::Int32[]) }.to raise_error(ArgumentError)
+    expect { evaluator.score(Numo::Int32[0, 0, 1, 1], Numo::Int32[0, 1, 1]) }.to raise_error(ArgumentError)
+  end
 end
