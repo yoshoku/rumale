@@ -36,6 +36,8 @@ module Rumale
 
         n_samples, = x.shape
         log_likelihoods = decision_function(x)
+        # Subtract the maximum to prevent the exponentials from overflowing or all underflowing to zero.
+        log_likelihoods -= log_likelihoods.max(axis: 1).reshape(n_samples, 1)
         log_likelihoods - Numo::NMath.log(Numo::NMath.exp(log_likelihoods).sum(axis: 1)).reshape(n_samples, 1)
       end
 

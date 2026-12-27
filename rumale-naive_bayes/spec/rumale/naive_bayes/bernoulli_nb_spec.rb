@@ -51,4 +51,17 @@ RSpec.describe Rumale::NaiveBayes::BernoulliNB do
     expect(probs.shape[1]).to eq(n_classes)
     expect(predicted_by_probs).to eq(y)
   end
+
+  context 'when the samples have present and absent features' do
+    let(:x) { Numo::DFloat[[1, 0], [1, 1], [0, 1], [1, 1]] }
+    let(:y) { Numo::Int32[0, 0, 1, 1] }
+
+    it 'takes both present and absent features into account', :aggregate_failures do
+      # feature_probs are [[3/4, 2/4], [2/4, 3/4]]
+      likelihoods = Numo::DFloat[[0.75 * 0.5, 0.5 * 0.25], [0.75 * 0.5, 0.5 * 0.75],
+                                 [0.25 * 0.5, 0.5 * 0.75], [0.75 * 0.5, 0.5 * 0.75]]
+      expect((func_vals - Numo::NMath.log(0.5 * likelihoods)).abs.max).to be < 1e-8
+      expect((probs[0, true] - Numo::DFloat[0.75, 0.25]).abs.max).to be < 1e-8
+    end
+  end
 end

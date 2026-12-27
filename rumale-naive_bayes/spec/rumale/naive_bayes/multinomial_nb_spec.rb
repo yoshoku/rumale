@@ -52,6 +52,27 @@ RSpec.describe Rumale::NaiveBayes::MultinomialNB do
     expect(predicted_by_probs).to eq(y)
   end
 
+  context 'when the frequencies of features differ between classes' do
+    let(:x) { Numo::DFloat[[3, 1], [4, 2], [1, 3], [2, 5]] }
+    let(:y) { Numo::Int32[0, 0, 1, 1] }
+    let(:x_test) { Numo::DFloat[[1, 6], [6, 1], [300, 900]] }
+
+    it 'takes the frequencies into account', :aggregate_failures do
+      # feature_probs are [[8/12, 4/12], [4/13, 9/13]]
+      expected = Numo::NMath.log(Numo::DFloat[[0.5, 0.5]]) +
+                 x_test.dot(Numo::NMath.log(Numo::DFloat[[8.0 / 12, 4.0 / 13], [4.0 / 12, 9.0 / 13]]))
+      expect((estimator.decision_function(x_test) - expected).abs.max).to be < 1e-8
+      expect(estimator.predict(x_test)).to eq(Numo::Int32[1, 0, 1])
+    end
+
+    it 'estimates class probabilities of samples with large frequencies', :aggregate_failures do
+      probs = estimator.predict_proba(x_test)
+      expect(probs.isfinite).to be_all
+      expect((probs.sum(axis: 1) - 1).abs.max).to be < 1e-8
+      expect(probs[2, 1]).to be_within(1e-8).of(1)
+    end
+  end
+
   context 'with large sample sizes' do
     let(:x) { Numo::DFloat.new(1_000_000, 4).rand }
     let(:y) { Numo::Int32.new(1_000_000).rand(-1, 1) }
