@@ -44,6 +44,14 @@ RSpec.describe Rumale::NaiveBayes::ComplementNB do
       expect(score).to eq(1.0)
     end
 
+    it 'normalizes class probabilities for large feature counts', :aggregate_failures do
+      large_counts = x * 1000
+      probabilities = estimator.predict_proba(large_counts)
+      expect(estimator.predict_log_proba(large_counts).isfinite).to be_all
+      expect(probabilities.isfinite).to be_all
+      expect((probabilities.sum(axis: 1) - 1).abs.max).to be < 1e-8
+    end
+
     it 'estimates class probabilities with two clusters dataset.', :aggregate_failures do
       expect(probs).to be_a(Numo::DFloat)
       expect(probs).to be_contiguous

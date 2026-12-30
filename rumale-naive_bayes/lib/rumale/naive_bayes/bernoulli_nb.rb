@@ -76,7 +76,7 @@ module Rumale
         not_bin_x = Numo::DFloat[*x.le(@params[:bin_threshold])]
         log_likelihoods = Array.new(n_classes) do |l|
           Math.log(@class_priors[l]) + (
-            (Numo::DFloat[*bin_x] * Numo::NMath.log(@feature_probs[l, true])).sum(axis: 1)
+            (Numo::DFloat[*bin_x] * Numo::NMath.log(@feature_probs[l, true])).sum(axis: 1) +
             (Numo::DFloat[*not_bin_x] * Numo::NMath.log(1.0 - @feature_probs[l, true])).sum(axis: 1))
         end
         Numo::DFloat[*log_likelihoods].transpose.dup
