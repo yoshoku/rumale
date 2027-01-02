@@ -43,6 +43,10 @@ module Rumale
 
         @mean_vec = x.mean(0)
         @std_vec = x.stddev(0)
+        # Set exact values for constant features, since rounding errors can make the standard deviation non-zero.
+        constant = x.eq(x[0, true]).all?(0)
+        @mean_vec[constant] = x[0, true][constant]
+        @std_vec[constant] = 0.0
         self
       end
 
@@ -67,7 +71,9 @@ module Rumale
         x = ::Rumale::Validation.check_convert_sample_array(x)
 
         n_samples, = x.shape
-        (x - @mean_vec.tile(n_samples, 1)) / @std_vec.tile(n_samples, 1)
+        scale_vec = @std_vec.dup
+        scale_vec[scale_vec.eq(0)] = 1.0
+        (x - @mean_vec.tile(n_samples, 1)) / scale_vec.tile(n_samples, 1)
       end
     end
   end

@@ -58,7 +58,9 @@ module Rumale
       def transform(x)
         x = ::Rumale::Validation.check_convert_sample_array(x)
 
-        x / @max_abs_vec
+        scale_vec = @max_abs_vec.dup
+        scale_vec[scale_vec.eq(0)] = 1.0
+        x / scale_vec
       end
     end
   end
