@@ -20,4 +20,11 @@ RSpec.describe Rumale::Preprocessing::MaxAbsScaler do
     expect(normalizer.max_abs_vec[0]).to eq(0.8)
     expect(normalizer.max_abs_vec[1]).to eq(0.9)
   end
+
+  it 'returns zeros for features whose values are all zero', :aggregate_failures do
+    samples[true, 1] = 0.0
+    expect(normalized[true, 1].to_a).to eq([0.0, 0.0, 0.0])
+    expect(normalized[true, 0].to_a).to eq((samples[true, 0] / 0.8).to_a)
+    expect(normalizer.max_abs_vec.to_a).to eq([0.8, 0.0])
+  end
 end
